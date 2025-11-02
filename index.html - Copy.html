@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Forever Foqia 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --main-text: #660033;
+    --accent: #ff66b2;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#ffb6c1,#dda0dd,#ffdab9);
+    color: var(--main-text);
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  h1,h2,h3 { font-family: 'Great Vibes', cursive; margin: 20px 0; }
+  .section {
+    background: rgba(255,255,255,0.85);
+    border-radius: 25px;
+    padding: 40px 30px;
+    margin: 40px auto;
+    width: 90%;
+    max-width: 800px;
+    box-shadow: 0 10px 40px rgba(255,0,100,0.4);
+    display: none;
+    position: relative;
+    z-index: 1;
+  }
+
+  #countdown-container { position: relative; display: inline-block; margin-bottom:20px; z-index:1; }
+  #countdown { display: flex; justify-content: center; gap: 10px; }
+  .countdown-segment {
+    background: #000;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 2em;
+    min-width: 60px;
+    text-align: center;
+    box-shadow: 0 0 15px #ff99cc;
+  }
+
+  #floatingImages{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -2;
+    overflow: hidden;
+  }
+  .floating-img { position: absolute; width: 60px; height: 60px; border-radius: 50%; object-fit: cover; cursor:pointer; }
+
+  .hearts { position: fixed; top:0; left:0; width:100%; height:100%; overflow:hidden; z-index:-1; pointer-events:none; }
+  .heart {
+    position:absolute;
+    width:18px;
+    height:18px;
+    background: rgba(255,105,180,0.8);
+    border-radius:50%;
+    transform: rotate(45deg);
+    box-shadow:0 0 12px rgba(255,182,193,0.8);
+    animation: float 10s ease-in-out infinite, twinkle 2s infinite alternate;
+  }
+  .heart::before, .heart::after {
+    content:''; position:absolute; width:18px; height:18px; background: rgba(255,105,180,0.8); border-radius:50%;
+  }
+  .heart::before { top:-9px; left:0; }
+  .heart::after { left:9px; top:0; }
+
+  .photo-gallery { display: flex; justify-content: center; flex-wrap: wrap; gap: 25px; }
+  .photo-container { width: 180px; height:180px; border-radius:50%; overflow:hidden; border:5px solid var(--accent); box-shadow:0 0 35px rgba(255,105,180,0.6); transition: transform 0.5s, box-shadow 0.5s; cursor:pointer; }
+  .photo-container:hover { transform:scale(1.05); box-shadow:0 0 45px rgba(255,105,180,0.9); }
+  .photo-container img { width:100%; height:100%; object-fit:cover; display:block; }
+
+  .stars { display:flex; justify-content:center; gap:15px; flex-wrap:wrap; margin-top:20px; }
+  .star-btn { font-size:34px; cursor:pointer; color:var(--accent); text-shadow:0 0 15px #ff99cc; border:0; background:transparent; padding:6px; border-radius:8px; }
+  .note { opacity:0; font-size:1.2em; color:#c2185b; margin-top:10px; transition: opacity 0.5s ease; }
+  .note.show { opacity:1; }
+
+  .gift-box { font-size:50px; cursor:pointer; transition: transform 0.5s; border:0; background:transparent; }
+  .gift-box:hover { transform: scale(1.3) rotateY(15deg); }
+
+  @keyframes float { 0% { transform: translateY(100vh) rotate(45deg); opacity:1; } 100% { transform: translateY(-10vh) rotate(45deg); opacity:0; } }
+  @keyframes twinkle { 0% { opacity:0.6; } 100% { opacity:1; } }
+
+  footer { margin:40px 0; color:rgba(0,0,0,0.6); z-index:1; position:relative; }
+
+  @media(max-width:600px){
+    #countdown .countdown-segment{font-size:1.5em;}
+    .photo-container{width:140px;height:140px;}
+    .floating-img { width:40px; height:40px; }
+    .star-btn { font-size:28px; }
+  }
+
+  .star-btn:focus, .gift-box:focus, #musicToggle:focus { outline: 3px solid rgba(255,102,178,0.35); outline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" preload="metadata" loop>
+  <source src="https://www.dropbox.com/scl/fi/2wymrka32czi04j06jce3/Tera-Ban-Jaunga.mp3?rlkey=extnl0hjtgwoa4jnvxc4fjjsi&st=bctdr18y&dl=1" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<button id="musicToggle" aria-pressed="false" aria-label="Play background music">▶️ Play Music</button>
+
+<div id="floatingImages" aria-hidden="true"></div>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+
+<div id="countdown-container">
+  <h1>Countdown to My Love’s Birthday 💖</h1>
+  <div id="countdown" role="status" aria-live="polite"></div>
+</div>
+
+<!-- Sections -->
+<div class="section" id="memories-section">
+  <h2>🌹 Our Memories 🌹</h2>
+  <div class="photo-gallery">
+     <div class="photo-container"><img src="https://i.postimg.cc/QxVd9kNw/11.jpg" alt="Us at the waterfall, memory 1"></div>
+     <div class="photo-container"><img src="https://i.postimg.cc/QxVd9kNw/11.jpg" alt="Our picnic, memory 2"></div>
+     <div class="photo-container"><img src="https://i.postimg.cc/QxVd9kNw/11.jpg" alt="A selfie together, memory 3"></div>
+  </div>
+</div>
+
+<div class="section" id="timeline-section">
+  <h2>💞 Our Story Timeline 💞</h2>
+  <div class="timeline">
+    <div class="timeline-card"><h3>June 17, 2025</h3><p>“The moment our hearts became one — I promised to love you endlessly.”</p></div>
+    <div class="timeline-card"><h3>June 18, 2025</h3><p>“Your smile that day still melts my heart. I knew I was the luckiest man alive.”</p></div>
+    <div class="timeline-card"><h3>Five Years of Love ❤️</h3><p>“Five years of laughter, love, and memories — and a lifetime more to come.”</p></div>
+  </div>
+</div>
+
+<div class="section" id="reasons-section">
+  <h2>💖 Reasons I Love You 💖</h2>
+  <p class="love-text" aria-label="Reasons I love you">
+    1. Your smile brightens my darkest days.<br>
+    2. Your laughter is my favorite melody.<br>
+    3. You make every moment magical.<br>
+    4. You understand my heart like no one else.<br>
+    5. Your love makes me stronger every day.<br>
+    6. Every day with you is my favorite adventure.<br>
+    7. You are my forever, Foqia.
+  </p>
+</div>
+
+<div class="section" id="notes-section">
+  <h2>💫 Click the Stars for Love Notes 💌</h2>
+  <div class="stars" role="list">
+    <button class="star-btn" role="listitem" data-note="Every time I see you smile, I fall in love all over again.">⭐</button>
+    <button class="star-btn" role="listitem" data-note="You’re not just my love, you’re my peace, my home, my forever.">⭐</button>
+    <button class="star-btn" role="listitem" data-note="Even forever doesn’t feel long enough when it’s with you.">⭐</button>
+    <button class="star-btn" role="listitem" data-note="You make ordinary moments feel like magic.">⭐</button>
+    <button class="star-btn" role="listitem" data-note="My heart beats your name, Foqia — always and endlessly.">⭐</button>
+    <button class="star-btn" role="listitem" data-note="Loving you taught me what true happiness feels like.">⭐</button>
+    <button class="star-btn" role="listitem" data-note="No matter where life takes us, my heart will always find yours.">⭐</button>
+  </div>
+  <p id="loveNote" class="note" aria-live="polite"></p>
+</div>
+
+<div class="section" id="gift-section">
+  <h2>🎁 A Little Surprise 🎁</h2>
+  <div class="stars"><button class="gift-box" id="gift" aria-label="Open gift">🎁</button></div>
+  <p id="giftNote" class="note" aria-live="polite">Foqia, you are my heart, my soul, and my forever. 💖</p>
+</div>
+
+<div class="section" id="closing-section">
+  <h2>🌹 Forever Yours 🌹</h2>
+  <p>“Every second brings me closer to the day I celebrate *you*, my beautiful Foqia. My heart beats for you — always and forever.”</p>
+</div>
+
+<footer>Made with ❤️ by Danish for Foqia</footer>
+
+<script>
+  const countdown = document.getElementById("countdown");
+  const sections = document.querySelectorAll('.section');
+  const music = document.getElementById('bgMusic');
+  const musicBtn = document.getElementById('musicToggle');
+  const floatingContainer = document.getElementById('floatingImages');
+
+  // Placeholder Postimg links (replace with your own)
+  const imgPaths = [
+    'https://i.postimg.cc/QxVd9kNw/11.jpg',
+    'https://i.postimg.cc/QxVd9kNw/11.jpg',
+    'https://i.postimg.cc/QxVd9kNw/11.jpg',
+    'https://i.postimg.cc/QxVd9kNw/11.jpg',
+    'https://i.postimg.cc/QxVd9kNw/11.jpg',
+    'https://i.postimg.cc/QxVd9kNw/11.jpg',
+    'https://i.postimg.cc/QxVd9kNw/11.jpg',
+    'https://i.postimg.cc/QxVd9kNw/11.jpg'
+  ];
+
+  // Floating images setup
+  let imgs=[], rafId=null, lastTime=null;
+  const crossingSpeed = 200;
+
+  function createFloatingImgs(){
+    floatingContainer.innerHTML='';
+    imgs=[];
+    imgPaths.forEach((src,i)=>{
+      const img=document.createElement('img');
+      img.src=src;
+      img.alt='floating memory';
+      img.className='floating-img';
+      const baseY=Math.random()*(window.innerHeight-60);
+      img.style.top=baseY+'px';
+      const startX=-60-i*(window.innerWidth/Math.max(1,imgPaths.length));
+      img.style.left=startX+'px';
+      floatingContainer.appendChild(img);
+
+      // click to view full screen
+      img.addEventListener('click',()=>{ window.open(src,'_blank'); });
+
+      imgs.push({el:img,x:startX,baseY:baseY,amp:20+Math.random()*20,freq:0.2+Math.random()*0.3,t:0});
+    });
+  }
+
+  function animate(timestamp){
+    if(!lastTime) lastTime=timestamp;
+    const deltaTime=(timestamp-lastTime)/1000;
+    lastTime=timestamp;
+
+    imgs.forEach(obj=>{
+      obj.x+=crossingSpeed*deltaTime;
+      obj.t+=deltaTime;
+      const imgWidth=obj.el.offsetWidth||60;
+      if(obj.x>window.innerWidth+50){ obj.x=-imgWidth-Math.random()*200; obj.t=0; }
+      obj.el.style.left=obj.x+'px';
+      obj.el.style.top=(obj.baseY+Math.sin(obj.t*2*Math.PI*obj.freq)*obj.amp)+'px';
+    });
+
+    rafId=requestAnimationFrame(animate);
+  }
+
+  function startCelebration(){
+    sections.forEach(sec=>sec.style.display='block');
+    createFloatingImgs();
+    lastTime=null;
+    if(!rafId) rafId=requestAnimationFrame(animate);
+  }
+
+  // Countdown demo
+  const demoDate=new Date(new Date().getTime()+10000);
+  const birthdayDate=demoDate;
+  let countdownInterval=null;
+  function updateCountdown(){
+    const now=Date.now();
+    const distance=birthdayDate.getTime()-now;
+    if(distance<=0){ countdown.innerHTML="🎉 Happy Birthday, My Love Foqia! 💖"; startCelebration(); clearInterval(countdownInterval); return; }
+    const days=Math.floor(distance/(1000*60*60*24));
+    const hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+    const minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+    const seconds=Math.floor((distance%(1000*60))/1000);
+    countdown.innerHTML=`
+      <div class="countdown-segment">${days}D</div>
+      <div class="countdown-segment">${String(hours).padStart(2,'0')}H</div>
+      <div class="countdown-segment">${String(minutes).padStart(2,'0')}M</div>
+      <div class="countdown-segment">${String(seconds).padStart(2,'0')}S</div>
+    `;
+  }
+  countdownInterval=setInterval(updateCountdown,1000);
+  updateCountdown();
+
+  musicBtn.addEventListener('click',async ()=>{
+    if(music.paused){ try{ await music.play(); musicBtn.textContent='🔇 Pause Music'; musicBtn.setAttribute('aria-pressed','true'); }catch(err){ musicBtn.textContent='▶️ Play Music'; musicBtn.setAttribute('aria-pressed','false'); alert('Playback blocked. Click to enable audio.'); } } 
+    else{ music.pause(); musicBtn.textContent='▶️ Play Music'; musicBtn.setAttribute('aria-pressed','false'); }
+  });
+
+  document.querySelectorAll('.star-btn').forEach(btn=>{ btn.addEventListener('click',()=>{ const note=btn.getAttribute('data-note'); const noteBox=document.getElementById('loveNote'); noteBox.textContent=note; noteBox.classList.remove('show'); void noteBox.offsetWidth; noteBox.classList.add('show'); }); });
+
+  document.getElementById('gift').addEventListener('click',()=>{ const giftNote=document.getElementById('giftNote'); giftNote.classList.remove('show'); void giftNote.offsetWidth; giftNote.classList.add('show'); });
+
+  (function createHearts(){ const heartsContainer=document.getElementById('hearts'); for(let i=0;i<25;i++){ const heart=document.createElement('div'); heart.className='heart'; heart.style.left=Math.random()*100+'%'; heart.style.animationDelay=(Math.random()*5)+'s'; heart.style.animationDuration=(5+Math.random()*5)+'s'; heartsContainer.appendChild(heart); } })();
+
+  window.addEventListener('beforeunload',()=>{ if(rafId) cancelAnimationFrame(rafId); if(countdownInterval) clearInterval(countdownInterval); });
+  let resizeTimer; window.addEventListener('resize',()=>{ clearTimeout(resizeTimer); resizeTimer=setTimeout(()=>{ if(imgs.length){ createFloatingImgs(); } },250); });
+</script>
+</body>
+</html>
